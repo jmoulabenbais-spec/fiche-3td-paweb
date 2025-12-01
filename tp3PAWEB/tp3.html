@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+       <link rel="stylesheet" href="tp3.css">
+    <title>pawebt-p3</title>
+</head>
+<body>
+ <button> afficher position </button>   
+<button>Ajouter un fichier</button>
+<!-- <button>envoyer une photo </button> -->
+
+
+<form action="upload.php" method="POST" enctype="multipart/form-data"> 
+    <label>Prendre une photo :</label><br><br> 
+    <input type="file" name="photo" accept="image/*" capture="camera"> 
+    <br><br> <button type="submit">Envoyer</button> </form> 
+ <script>
+    // this function retrieves and displays the user's current geographic location
+    const button = document.querySelector("button");
+
+    button.addEventListener("click", () => {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const latitude = position.coords.latitude;
+                    const longitude = position.coords.longitude;
+                    alert(`Latitude: ${latitude}, Longitude: ${longitude}`);
+                },
+                (error) => {
+                    alert("Error retrieving location: " + error.message);
+                }
+            );
+        } else {
+            alert("Geolocation is not supported by this browser.");
+        }
+    });
+
+// function for uploading  files from the user's device
+const uploadButton = document.querySelectorAll("button")[1];
+uploadButton.addEventListener("click", () => {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.multiple = true; // allow multiple file selection
+    input.onchange = (event) => {
+        const files = event.target.files;
+        if (files.length > 0) {
+            let fileNames = Array.from(files).map(file => file.name).join(", ");
+            alert("Selected files: " + fileNames);
+        } else {
+            alert("No files selected.");
+        }
+    };
+    input.click(); // trigger the file input dialog 
+})
+
+// function for capturing and sending a photo using the device's camera vi a formulaire
+// const photoButton = document.querySelectorAll("button")[2];
+// photoButton.addEventListener("click", () => {
+//     const input = document.createElement("input");
+//     input.type = "file";
+//     input.accept = "image/*";
+//     input.capture = "environment"; // use the back camera if available
+//     input.onchange = (event) => {
+//         const file = event.target.files[0];
+//         if (file) {
+//             alert("Photo captured: " + file.name);
+//             // Here you can add code to send the photo to a server if needed
+//         } else {
+//             alert("No photo captured.");
+//         }
+//     };
+//     input.click(); // trigger the camera input dialog
+// })
+
+
+
+
+
+
+
+
+
+ </script>
+</body>
+</html>
